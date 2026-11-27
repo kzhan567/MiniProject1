@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Load, filter, and explore a collection of courses.">
+    <title>Course Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Course Explorer</h1>
+        <p>Find a course and explore the details.</p>
+    </header>
+
+    <main>
+        <section class="panel" aria-labelledby="upload-heading">
+            <h2 id="upload-heading">Load courses</h2>
+            <p id="upload-help">Choose courses.json or another JSON file containing an array of course objects.</p>
+            <label for="course-file">Course data file</label>
+            <input type="file" id="course-file" accept=".json,application/json" aria-describedby="upload-help">
+            <p id="load-status" role="status">No file loaded yet.</p>
+            <p id="error-message" role="alert" hidden></p>
+        </section>
+
+        <section class="panel" aria-labelledby="controls-heading">
+            <h2 id="controls-heading">Filter and sort</h2>
+            <fieldset id="course-controls" disabled>
+                <legend>Combine filters to narrow your results</legend>
+                <div class="filters">
+                    <div>
+                        <label for="department-filter">Department</label>
+                        <select id="department-filter"><option value="">All departments</option></select>
+                    </div>
+                    <div>
+                        <label for="level-filter">Level</label>
+                        <select id="level-filter"><option value="">All levels</option></select>
+                    </div>
+                    <div>
+                        <label for="credits-filter">Credits</label>
+                        <select id="credits-filter"><option value="">All credits</option></select>
+                    </div>
+                    <div>
+                        <label for="semester-filter">Semester</label>
+                        <select id="semester-filter"><option value="">All semesters</option></select>
+                    </div>
+                </div>
+                <div class="sort-controls">
+                    <div>
+                        <label for="sort-by">Sort by</label>
+                        <select id="sort-by">
+                            <option value="title">Title</option>
+                            <option value="id">ID</option>
+                            <option value="semester">Semester</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="sort-order">Order</label>
+                        <select id="sort-order">
+                            <option value="ascending">Ascending</option>
+                            <option value="descending">Descending</option>
+                        </select>
+                    </div>
+                    <button type="button" id="reset-filters">Clear filters</button>
+                </div>
+            </fieldset>
+        </section>
+
+        <div class="course-layout">
+            <section class="panel" aria-labelledby="courses-heading">
+                <h2 id="courses-heading">Courses</h2>
+                <p id="result-count" role="status">Load a file to browse courses.</p>
+                <ul id="course-list"></ul>
+            </section>
+            <section class="panel details-panel" aria-labelledby="details-heading">
+                <h2 id="details-heading">Course details</h2>
+                <div id="course-details" aria-live="polite">
+                    <p>Select a course to see its details.</p>
+                </div>
+            </section>
+        </div>
+        <noscript><p class="panel">Enable JavaScript to load and explore courses.</p></noscript>
+    </main>
+</body>
+</html>
